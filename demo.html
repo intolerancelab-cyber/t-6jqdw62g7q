@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Talk button - practice page</title>
+<link rel="stylesheet" href="talk.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<main class="page">
+<h1>Talk button - practice page</h1>
+<p class="practice-line">Practice page. This page keeps none of your words.</p>
+<p id="voice-line" class="voice-line"></p>
+
+<section class="card">
+<label class="field-label" for="job">Tell us about your last job</label>
+<textarea id="job" class="field-input" rows="5"></textarea>
+</section>
+<p class="redraw-wrap"><button type="button" id="redraw" class="plain-btn">Practice: draw the first section again</button></p>
+<p id="redraw-line" class="voice-line" role="status"></p>
+
+<section class="card">
+<label class="field-label" for="more">Anything else we should know?</label>
+<textarea id="more" class="field-input" rows="4">I hold a current offshore medical.</textarea>
+</section>
+
+<section class="card" id="short-card">
+<label class="field-label" for="short">A short box (40 letters at most)</label>
+<textarea id="short" class="field-input" rows="2" maxlength="40"></textarea>
+</section>
+
+<section class="card" id="locked-card">
+<label class="field-label" for="locked">A locked box (cannot be changed)</label>
+<textarea id="locked" class="field-input" rows="2" readonly>Already sent.</textarea>
+</section>
+
+<section class="card settings">
+<h2>Practice settings (not part of the real screen)</h2>
+<p>Pick how the phone behaves, then try Talk above.</p>
+<ul class="links">
+<li><a href="demo.html?voice=real">This browser's own speech-to-text</a></li>
+<li><a href="demo.html?voice=speech">Pretend voice: words arrive, with pauses</a></li>
+<li><a href="demo.html?voice=denied">Pretend voice: the phone says no to the microphone</a></li>
+<li><a href="demo.html?voice=silence">Pretend voice: nothing is heard</a></li>
+<li><a href="demo.html?voice=network">Pretend voice: signal lost part-way</a></li>
+<li><a href="demo.html?voice=stuck">Pretend voice: the phone never answers</a></li>
+<li><a href="demo.html?voice=none">A phone with no speech-to-text</a></li>
+<li><a href="demo.html?voice=keyboard">Host switch: keyboard microphone only</a></li>
+<li><a href="demo.html?voice=off">Host switch: off</a></li>
+</ul>
+<button type="button" id="forget" class="plain-btn">Show the opening message again</button>
+</section>
+</main>
+<script src="talk.js"></script>
+<script src="demo_fake.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

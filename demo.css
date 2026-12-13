@@ -1,0 +1,17 @@
+/* Demo page only. Follows the sibling practice pages: 17px base, 3rem targets. */
+html { font-size: 106.25%; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #14211d; background: #f4f6f5; line-height: 1.45; }
+.page { max-width: 34rem; margin: 0 auto; padding: 0.75rem; }
+h1 { margin: 0.25rem 0; font-size: 1.35rem; line-height: 1.3; }
+h2 { margin: 0 0 0.4rem; font-size: 1.1rem; }
+.practice-line { margin: 0.2rem 0 0.4rem; font-size: 0.9rem; color: #3f4d48; }
+.voice-line:empty { display: none; }
+.voice-line { margin: 0 0 0.6rem; padding: 0.4rem 0.6rem; font-size: 0.95rem; background: #e3ece9; border-radius: 0.4rem; }
+.card { margin: 0 0 0.9rem; padding: 0.8rem; background: #ffffff; border: 1px solid #c9d3cf; border-radius: 0.75rem; }
+.field-label { display: block; margin: 0 0 0.4rem; font-weight: 700; font-size: 1.05rem; }
+.field-input { display: block; width: 100%; box-sizing: border-box; min-height: 6rem; padding: 0.6rem; font: inherit; color: inherit; border: 0.12rem solid #5a6b65; border-radius: 0.5rem; }
+#short { min-height: 3.5rem; }
+.links { margin: 0 0 0.6rem; padding-left: 1.1rem; }
+.links a { display: inline-block; padding: 0.55rem 0; color: #194e43; }
+.plain-btn { min-height: 3rem; padding: 0.5rem 0.9rem; font: inherit; color: #194e43; background: #ffffff; border: 0.12rem solid #194e43; border-radius: 0.6rem; }
+.settings { background: #fbfbf6; }

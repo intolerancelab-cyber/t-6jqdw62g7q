@@ -1,0 +1,151 @@
+/* Offshore Office - Talk button. Goes with talk.js. Sizes are in rem so large text makes everything bigger. */
+.oo-talk { display: block; margin: 0.6rem 0 0.9rem; max-width: 100%; }
+.oo-talk [hidden] { display: none !important; }
+.oo-talk[hidden] { display: none !important; }
+
+.oo-talk-btn {
+  display: block;
+  width: 100%;
+  min-height: 3.75rem;
+  padding: 0.6rem 1rem;
+  font: inherit;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  background: #194e43;
+  border: 0.15rem solid #194e43;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.oo-talk-btn:focus-visible, .oo-talk-how:focus-visible, .oo-talk-intro-ok:focus-visible, .oo-talk-intro-no:focus-visible {
+  outline: 0.2rem solid #0b57d0;
+  outline-offset: 0.15rem;
+}
+.oo-talk[data-state="starting"] .oo-talk-btn,
+.oo-talk[data-state="listening"] .oo-talk-btn { background: #a1241c; border-color: #a1241c; }
+/* "Please wait": the last words are on their way. Grey, still white text (contrast with #fff: see STATE.md). */
+.oo-talk[data-state="finishing"] .oo-talk-btn { background: #4d5b57; border-color: #4d5b57; cursor: default; }
+
+.oo-talk-status {
+  margin: 0.5rem 0 0;
+  padding: 0.6rem 0.75rem;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  color: #14211d;
+  background: #eef3f1;
+  border-left: 0.3rem solid #194e43;
+  border-radius: 0.4rem;
+  overflow-wrap: anywhere;
+}
+.oo-talk[data-state="listening"] .oo-talk-status { background: #fdecea; border-left-color: #a1241c; font-weight: 700; }
+.oo-talk[data-state="listening"] .oo-talk-status::before {
+  content: "";
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: #a1241c;
+  animation: oo-talk-pulse 1.2s ease-in-out infinite;
+}
+@keyframes oo-talk-pulse { 0% { transform: scale(0.7); } 50% { transform: scale(1.15); } 100% { transform: scale(0.7); } }
+@media (prefers-reduced-motion: reduce) { .oo-talk[data-state="listening"] .oo-talk-status::before { animation: none; } }
+
+.oo-talk-how {
+  display: inline-block;
+  min-height: 3rem;
+  margin: 0.25rem 0 0;
+  padding: 0.5rem 0.25rem;
+  font: inherit;
+  font-size: 1rem;
+  color: #194e43;
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.oo-talk-intro {
+  margin: 0 0 0.6rem;
+  padding: 0.9rem;
+  color: #14211d;
+  background: #fff8e1;
+  border: 0.15rem solid #194e43;
+  border-radius: 0.75rem;
+}
+.oo-talk-intro-title { margin: 0 0 0.4rem; font-size: 1.2rem; font-weight: 700; }
+.oo-talk-intro-text { margin: 0 0 0.8rem; font-size: 1.1rem; line-height: 1.5; overflow-wrap: anywhere; }
+.oo-talk-intro-ok {
+  display: block;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.6rem 1rem;
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: #194e43;
+  border: 0.15rem solid #194e43;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.oo-talk-intro-no {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-size: 1rem;
+  color: #194e43;
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* The read-out line is always in the page (never hidden); while empty it takes no room. */
+.oo-talk-status:empty { padding: 0; margin: 0; border: 0; background: none; min-height: 0; }
+
+/* Words we heard but did not write: the person chooses. */
+.oo-talk-also { margin: 0.5rem 0 0; padding: 0.75rem; border: 0.15rem solid #194e43; border-radius: 0.5rem; background: #fff; }
+.oo-talk-also-text { margin: 0 0 0.75rem; font-size: 1rem; line-height: 1.4; overflow-wrap: anywhere; }
+/* Shown in place of "Add it" while the words do not fit in the box. */
+.oo-talk-also-note { margin: 0 0 0.25rem; font-size: 1rem; line-height: 1.4; font-weight: 700; }
+.oo-talk-add, .oo-talk-leave, .oo-talk-back, .oo-talk-close { display: block; width: 100%; min-height: 3rem; margin: 0.5rem 0 0; padding: 0.5rem 1rem; font: inherit; font-size: 1.0625rem; border-radius: 0.5rem; cursor: pointer; }
+.oo-talk-add { font-weight: 700; color: #fff; background: #194e43; border: 0.15rem solid #194e43; }
+.oo-talk-leave, .oo-talk-back, .oo-talk-close { color: #194e43; background: #fff; border: 0.15rem solid #194e43; }
+/* One row for each waiting phrase; a line between rows. */
+.oo-talk-row + .oo-talk-row { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 0.1rem solid #9fb0ab; }
+
+/* The words so far, shown under the box while the phone listens. They are not final: italic, grey, dashed edge.
+   They are never in the box. Contrast of #4d5b57 on #f6f8f7: see STATE.md. */
+.oo-talk-hearing {
+  margin: 0 0 0.5rem;
+  padding: 0.4rem 0.75rem;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  font-style: italic;
+  color: #4d5b57;
+  background: #f6f8f7;
+  border: 0.1rem dashed #4d5b57;
+  border-radius: 0.4rem;
+  overflow-wrap: anywhere;
+}
+.oo-talk-hearing-label { display: block; font-style: normal; font-weight: 700; }
+.oo-talk-hearing-clip { display: block; }
+/* While it listens the words sit in a window of ONE fixed height (two whole lines) that shows the END of the
+   words, so the Stop button under it does not move when words arrive and no half line is ever drawn.
+   2.94rem = 2 lines x 1.4 line-height x 1.05rem. */
+.oo-talk-hearing[data-kind="live"] .oo-talk-hearing-clip {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 2.94rem;
+  overflow: hidden;
+}
